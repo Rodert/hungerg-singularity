@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030406">
+  <meta name="description" content="一个由 Three.js 与实时引力光线步进驱动的交互式 3D 黑洞模拟器。">
+  <title>SINGULARITY — 3D 黑洞模拟器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050608'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23000' stroke='%23ff9b52' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='9' fill='none' stroke='%23ffd2a1' stroke-width='2' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="universe" aria-label="可旋转和缩放的交互式三维黑洞"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar interface">
+      <a class="brand" href="./" aria-label="SINGULARITY 首页">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="24" cy="24" rx="22" ry="7" stroke="currentColor" stroke-width="1.2" transform="rotate(-24 24 24)"/>
+          <circle cx="41.5" cy="15.5" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-type">SINGULARITY<small>BLACK HOLE OBSERVATORY</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="live-status"><span class="live-dot"></span><span id="liveLabel">实时模拟</span><span class="fps" id="fps">-- FPS</span></div>
+        <button class="icon-button" id="cinemaButton" type="button" title="沉浸模式 (H)" aria-label="进入沉浸模式">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-button" id="fullscreenButton" type="button" title="全屏 (F)" aria-label="切换全屏">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero interface">
+      <div class="eyebrow"><span></span>DEEP SPACE OBJECT · 001</div>
+      <h1>事件<span>视界</span></h1>
+      <p class="hero-en">THE EVENT HORIZON</p>
+      <p class="hero-copy">在光无法逃逸的边界，<br>见证引力与时间的弯曲。</p>
+      <div class="object-class"><span class="class-line"></span>KERR BLACK HOLE <b>/</b> ROTATING</div>
+    </main>
+
+    <button class="panel-trigger interface" id="panelTrigger" type="button" aria-controls="controlPanel" aria-expanded="true">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      参数控制
+    </button>
+
+    <aside class="control-panel interface" id="controlPanel" aria-label="黑洞模拟参数">
+      <div class="panel-heading">
+        <div><span class="panel-kicker">SIMULATION</span><h2>控制中心</h2></div>
+        <button class="panel-close" id="panelClose" type="button" aria-label="收起参数面板">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="preset-section">
+        <div class="section-label">光谱预设 <span>SPECTRUM</span></div>
+        <div class="presets" role="group" aria-label="光谱预设">
+          <button class="preset active" type="button" data-preset="amber" aria-pressed="true"><i style="--swatch:#ff9b52"></i>琥珀</button>
+          <button class="preset" type="button" data-preset="ice" aria-pressed="false"><i style="--swatch:#67cfff"></i>冰蓝</button>
+          <button class="preset" type="button" data-preset="nebula" aria-pressed="false"><i style="--swatch:#d58bff"></i>星云</button>
+        </div>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="control-stack">
+        <div class="range-control">
+          <div class="control-label"><label for="brightness">吸积盘亮度</label><output id="brightnessValue" for="brightness">1.35</output></div>
+          <input id="brightness" type="range" min="0.2" max="3" step="0.05" value="1.35">
+          <div class="range-ends"><span>幽暗</span><span>炽烈</span></div>
+        </div>
+        <div class="range-control">
+          <div class="control-label"><label for="temperature">盘面温度</label><output id="temperatureValue" for="temperature">7,200 K</output></div>
+          <input id="temperature" type="range" min="2500" max="12000" step="100" value="7200">
+          <div class="range-ends"><span>2,500 K</span><span>12,000 K</span></div>
+        </div>
+        <div class="range-control">
+          <div class="control-label"><label for="gravity">引力强度</label><output id="gravityValue" for="gravity">1.00 ×</output></div>
+          <input id="gravity" type="range" min="0.5" max="1.6" step="0.01" value="1">
+          <div class="range-ends"><span>弱引力</span><span>强引力</span></div>
+        </div>
+        <div class="range-control">
+          <div class="control-label"><label for="particles">轨道粒子</label><output id="particlesValue" for="particles">75%</output></div>
+          <input id="particles" type="range" min="0" max="100" step="1" value="75">
+          <div class="range-ends"><span>稀疏</span><span>密集</span></div>
+        </div>
+        <div class="range-control">
+          <div class="control-label"><label for="rotation">时间流速</label><output id="rotationValue" for="rotation">0.65 ×</output></div>
+          <input id="rotation" type="range" min="0" max="2" step="0.05" value="0.65">
+          <div class="range-ends"><span>静止</span><span>高速</span></div>
+        </div>
+        <div class="range-control">
+          <div class="control-label"><label for="exposure">摄影曝光</label><output id="exposureValue" for="exposure">1.10 EV</output></div>
+          <input id="exposure" type="range" min="0.4" max="2" step="0.05" value="1.1">
+          <div class="range-ends"><span>暗部</span><span>高光</span></div>
+        </div>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="toggle-row">
+        <div><label for="lensing">引力透镜</label><small>星光与盘面的时空偏折</small></div>
+        <label class="switch"><input id="lensing" type="checkbox" checked><span></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><label for="autoCruise">自动巡航</label><small>缓慢环绕事件视界</small></div>
+        <label class="switch"><input id="autoCruise" type="checkbox" checked><span></span></label>
+      </div>
+
+      <div class="panel-footer">
+        <span><i></i>WEBGL · <b id="qualityLabel">HIGH</b></span>
+        <button id="resetParameters" type="button">恢复默认</button>
+      </div>
+    </aside>
+
+    <div class="interaction-hint interface"><span class="mouse-icon"></span>拖动旋转<span class="hint-separator">·</span>滚轮缩放</div>
+
+    <footer class="telemetry interface">
+      <div class="metrics">
+        <div class="metric"><span>黑洞质量 <small>MASS</small></span><strong id="massMetric">4.30 <em>M☉</em></strong></div>
+        <div class="metric"><span>自转参数 <small>SPIN</small></span><strong id="spinMetric">0.92 <em>a*</em></strong></div>
+        <div class="metric"><span>视界半径 <small>HORIZON</small></span><strong id="radiusMetric">12.71 <em>km</em></strong></div>
+      </div>
+      <div class="playback">
+        <button class="play-button" id="pauseButton" type="button" aria-label="暂停模拟" title="暂停 / 继续 (空格)">
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
+        </button>
+        <button class="tool-button" id="resetViewButton" type="button" title="重置视角 (R)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6M4 5v6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重置视角</span></button>
+        <button class="tool-button" id="captureButton" type="button" title="保存当前画面"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h4l1.5-2h5L16 8h4v11H4V8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.5"/></svg><span>截图</span></button>
+      </div>
+    </footer>
+
+    <button class="exit-cinema" id="exitCinema" type="button">退出沉浸 <kbd>H</kbd></button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-orbit"><span></span><i></i></div>
+      <div class="loading-title">SINGULARITY</div>
+      <p id="loadingMessage">正在构建时空曲率</p>
+      <div class="loading-track"><span id="loadingProgress"></span></div>
+      <small>THREE.JS / REAL-TIME GRAVITATIONAL RAYMARCHING</small>
+    </div>
+  </div>
+
+  <noscript>请启用 JavaScript 以运行 3D 黑洞模拟器。</noscript>
+  <script>
+    window.__singularityBooted = false;
+    window.setTimeout(function () {
+      if (!window.__singularityBooted) {
+        var message = document.getElementById('loadingMessage');
+        if (message) message.textContent = '资源加载较慢，请检查网络后刷新页面';
+      }
+    }, 15000);
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
