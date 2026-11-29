@@ -46,7 +46,6 @@ let lastFrame = performance.now();
 let fpsFrames = 0;
 let fpsStarted = performance.now();
 let lowFpsSeconds = 0;
-let readyFrames = 0;
 
 const loadingMessage = $('#loadingMessage');
 const loadingProgress = $('#loadingProgress');
@@ -428,6 +427,7 @@ composer.addPass(new OutputPass());
 function resize() {
   const width = window.innerWidth;
   const height = window.innerHeight;
+  if (!width || !height) return;
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(pixelRatio);
@@ -655,6 +655,7 @@ function updateQuality(fps, now) {
 
 function animate(now) {
   requestAnimationFrame(animate);
+  if (!window.innerWidth || !window.innerHeight) return;
   const delta = Math.min((now - lastFrame) / 1000, 0.05);
   lastFrame = now;
 
@@ -680,13 +681,6 @@ function animate(now) {
   controls.update(delta);
   updateCameraUniforms();
   composer.render(delta);
-
-  readyFrames++;
-  if (readyFrames === 3) {
-    window.__singularityBooted = true;
-    loadingProgress.style.width = '100%';
-    window.setTimeout(() => document.body.classList.add('is-ready'), 180);
-  }
 
   fpsFrames++;
   if (now - fpsStarted >= 1000) {
@@ -718,4 +712,10 @@ window.__singularity = {
 
 applyParameters();
 updateCameraUniforms();
+if (window.innerWidth && window.innerHeight) composer.render(0);
+lastFrame = performance.now();
+window.__singularityBooted = true;
+loadingProgress.style.width = '100%';
+document.body.classList.add('is-ready');
+window.dispatchEvent(new CustomEvent('singularity:ready'));
 requestAnimationFrame(animate);

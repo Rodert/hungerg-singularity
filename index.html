@@ -17,8 +17,97 @@
     }
   </script>
 </head>
-<body>
+<body class="preview-locked">
   <div id="app">
+    <section class="launch-screen" id="launchScreen" aria-labelledby="launchTitle">
+      <div class="launch-stars" aria-hidden="true"></div>
+      <div class="launch-vignette" aria-hidden="true"></div>
+      <header class="launch-header">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="24" cy="24" rx="22" ry="7" stroke="currentColor" stroke-width="1.2" transform="rotate(-24 24 24)"/>
+            <circle cx="41.5" cy="15.5" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-type">SINGULARITY<small>BLACK HOLE OBSERVATORY</small></span>
+        </div>
+        <span class="launch-edition">INTERACTIVE EXPERIENCE · 001</span>
+      </header>
+
+      <div class="launch-content">
+        <svg class="launch-visual" viewBox="0 0 640 300" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="launchHalo">
+              <stop offset="0" stop-color="#ff9b52" stop-opacity="0.34"/>
+              <stop offset="0.42" stop-color="#c85b26" stop-opacity="0.12"/>
+              <stop offset="1" stop-color="#c85b26" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="launchDisk" x1="80" y1="150" x2="560" y2="150" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6d2b14"/>
+              <stop offset="0.24" stop-color="#ff9b52"/>
+              <stop offset="0.5" stop-color="#fff0cf"/>
+              <stop offset="0.76" stop-color="#ff8738"/>
+              <stop offset="1" stop-color="#6d2b14"/>
+            </linearGradient>
+            <linearGradient id="launchArc" x1="170" y1="60" x2="470" y2="190" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9d431f"/>
+              <stop offset="0.5" stop-color="#ffe1b5"/>
+              <stop offset="1" stop-color="#b44e22"/>
+            </linearGradient>
+            <filter id="launchGlow" x="-50%" y="-100%" width="200%" height="300%">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <filter id="launchSoft" x="-30%" y="-80%" width="160%" height="260%">
+              <feGaussianBlur stdDeviation="2.5"/>
+            </filter>
+          </defs>
+          <ellipse cx="320" cy="150" rx="255" ry="118" fill="url(#launchHalo)"/>
+          <g class="launch-orbit">
+            <ellipse cx="320" cy="150" rx="247" ry="45" transform="rotate(-10 320 150)" stroke="url(#launchDisk)" stroke-width="17" opacity="0.42" filter="url(#launchGlow)"/>
+            <ellipse cx="320" cy="150" rx="247" ry="45" transform="rotate(-10 320 150)" stroke="url(#launchDisk)" stroke-width="9" opacity="0.9"/>
+            <ellipse cx="320" cy="150" rx="265" ry="53" transform="rotate(-10 320 150)" stroke="#ff9b52" stroke-width="1" stroke-dasharray="2 13" opacity="0.42"/>
+          </g>
+          <path d="M117 151C145 54 218 27 320 27C422 27 495 54 523 151" stroke="url(#launchArc)" stroke-width="11" filter="url(#launchGlow)" opacity="0.72"/>
+          <path d="M117 151C145 54 218 27 320 27C422 27 495 54 523 151" stroke="url(#launchArc)" stroke-width="5" filter="url(#launchSoft)"/>
+          <circle cx="320" cy="150" r="77" fill="#000"/>
+          <circle cx="320" cy="150" r="80" stroke="#ffb374" stroke-width="2" opacity="0.78"/>
+          <circle cx="320" cy="150" r="86" stroke="#ff9b52" stroke-width="1" opacity="0.18"/>
+          <path d="M89 164C172 248 282 237 337 213C407 183 487 153 551 128" stroke="url(#launchDisk)" stroke-width="18" filter="url(#launchGlow)" opacity="0.66"/>
+          <path d="M89 164C172 248 282 237 337 213C407 183 487 153 551 128" stroke="url(#launchDisk)" stroke-width="10" filter="url(#launchSoft)"/>
+          <circle cx="104" cy="88" r="1.5" fill="#fff" opacity="0.7"/>
+          <circle cx="536" cy="72" r="1" fill="#ffd7b4" opacity="0.8"/>
+          <circle cx="474" cy="238" r="1.2" fill="#fff" opacity="0.5"/>
+          <circle cx="186" cy="230" r="1" fill="#fff" opacity="0.5"/>
+        </svg>
+
+        <div class="launch-copy">
+          <p class="launch-kicker">BEYOND THE POINT OF NO RETURN</p>
+          <h1 id="launchTitle">SINGULARITY</h1>
+          <p class="launch-subtitle">事件视界 · 实时 3D 黑洞模拟器</p>
+          <p class="launch-description">穿越引力透镜，凝视光无法逃逸的深渊。</p>
+          <div class="launch-actions">
+            <a class="launch-button launch-button-source" href="https://github.com/Rodert/hungerg-singularity" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.6 1.53.22 2.67.11 2.95.71.78 1.14 1.77 1.14 2.99 0 4.28-2.6 5.22-5.09 5.5.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              <span>View Source Code</span>
+              <svg class="button-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="launch-button launch-button-start" id="startPreviewButton" type="button" autofocus>
+              <svg class="start-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
+              <span class="start-label">Start Preview</span>
+              <span class="start-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="launch-error" id="launchError" role="alert" hidden>预览启动失败，请检查网络与 WebGL 支持后重试。</p>
+          <p class="launch-repository">github.com/Rodert/hungerg-singularity</p>
+        </div>
+      </div>
+
+      <footer class="launch-footer">
+        <span>THREE.JS / REAL-TIME GRAVITATIONAL RAYMARCHING</span>
+        <span>DESKTOP EXPERIENCE · FIRST LOAD REQUIRES INTERNET</span>
+      </footer>
+    </section>
+
     <canvas id="universe" aria-label="可旋转和缩放的交互式三维黑洞"></canvas>
     <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
@@ -157,14 +246,67 @@
 
   <noscript>请启用 JavaScript 以运行 3D 黑洞模拟器。</noscript>
   <script>
-    window.__singularityBooted = false;
-    window.setTimeout(function () {
-      if (!window.__singularityBooted) {
-        var message = document.getElementById('loadingMessage');
-        if (message) message.textContent = '资源加载较慢，请检查网络后刷新页面';
+    (function () {
+      var storageKey = 'hungerg-singularity:preview-started';
+      var startButton = document.getElementById('startPreviewButton');
+      var startLabel = startButton.querySelector('.start-label');
+      var launchScreen = document.getElementById('launchScreen');
+      var launchError = document.getElementById('launchError');
+      var starting = false;
+      var started = false;
+      window.__singularityBooted = false;
+
+      var ready = new Promise(function (resolve) {
+        window.addEventListener('singularity:ready', resolve, { once: true });
+      });
+
+      async function startPreview() {
+        if (starting || started) return;
+        starting = true;
+        startButton.disabled = true;
+        startLabel.textContent = 'Entering the Horizon';
+        launchError.hidden = true;
+        document.body.classList.add('is-starting');
+
+        try {
+          await import('./main.js');
+          await Promise.race([
+            ready,
+            new Promise(function (_, reject) {
+              window.setTimeout(function () {
+                reject(new Error('Preview initialization timed out'));
+              }, 30000);
+            }),
+          ]);
+
+          try {
+            sessionStorage.setItem(storageKey, '1');
+          } catch (_) {}
+          started = true;
+          document.body.classList.remove('preview-locked');
+          document.body.classList.add('preview-ready');
+          window.setTimeout(function () {
+            launchScreen.hidden = true;
+          }, 900);
+        } catch (error) {
+          console.error('Unable to start the singularity preview:', error);
+          document.body.classList.remove('is-starting');
+          startButton.disabled = false;
+          startLabel.textContent = 'Retry Preview';
+          launchError.hidden = false;
+        } finally {
+          starting = false;
+        }
       }
-    }, 15000);
+
+      startButton.addEventListener('click', startPreview);
+
+      var hasEntered = false;
+      try {
+        hasEntered = sessionStorage.getItem(storageKey) === '1';
+      } catch (_) {}
+      if (hasEntered) startPreview();
+    })();
   </script>
-  <script type="module" src="./main.js"></script>
 </body>
 </html>

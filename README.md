@@ -4,7 +4,7 @@
 
 ## 本地运行
 
-直接用现代浏览器打开 `index.html`，或运行：
+直接用现代浏览器打开 `index.html`，点击启动页的 **Start Preview** 按钮进入模拟器；同一标签页会话内刷新会直接进入预览。也可以运行：
 
 ```bash
 python3 -m http.server 8000
